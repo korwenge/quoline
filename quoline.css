@@ -1,4 +1,6 @@
 *{box-sizing:border-box}
+/* Embedded browsers can use a black surface behind transparent pages. */
+html,body{background-color:#fff;color-scheme:only light}
 :root{--ink:#10171e;--muted:#53606b;--green:#10834a;--line:#dce1e4;font:16px/1.5 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;color:var(--ink);scroll-padding-top:24px}
 body,h1,h2,h3,p,ul,ol{margin:0}
 [hidden],html:lang(ru) [lang=en],html:lang(en) [lang=ru],.defs{display:none!important}
