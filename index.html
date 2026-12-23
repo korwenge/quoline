@@ -44,15 +44,18 @@ document.documentElement.lang = ['ru','en'].includes(locale) ? locale : /^(ru|uk
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19" /></symbol>
 <symbol id="i-screen" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8M12 17v4" /></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 4V2m6 6 2-2m-8 4v4l3 2"/></symbol>
 <symbol id="i-island" viewBox="0 0 24 24"><path d="M7 6h10a6 6 0 1 1 0 12H7A6 6 0 1 1 7 6ZM6 11v2m3-3v4m3-3v2" /></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6q0-2 2-2h5l3 3h6q2 0 2 2v9q0 2-2 2H5q-2 0-2-2z" /></symbol>
 <symbol id="i-time" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2" /></symbol>
 <symbol id="i-battery" viewBox="0 0 24 24"><path d="M2 7h17q1 0 1 1v8q0 1-1 1H2zM23 10v4M5 10h10v4H5z" /></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z" /></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" /></symbol>
-<symbol id="i-split" viewBox="0 0 24 24"><path d="M2 7h5v10H2zM11 7h11v10H11z" /></symbol>
-<symbol id="i-dock" viewBox="0 0 24 24"><path d="M4 9h16v6H4zM1 20h22" /></symbol>
-<symbol id="i-dot" viewBox="0 0 24 24"><path d="M2 9h20v6H2z" /></symbol></svg>
+<symbol id="i-split" viewBox="0 0 24 24"><rect x="2" y="5" width="7" height="14" rx="2.5"/><rect x="12" y="5" width="10" height="14" rx="2.5"/><path d="M16 9h2m-2 4h2"/></symbol>
+<symbol id="i-dock" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path stroke-width="2.7" d="M7 12v2m5-5v5m5-2v2"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="13" rx="3" opacity=".66"/><rect x="7" y="8" width="14" height="12" rx="3" fill="currentColor" fill-opacity=".26"/><path d="M11 12h5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 7 4 4v3H6v-3l4-4z" /></symbol>
+<symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol></svg>
 <header class="hero" id="top">
   <nav class="wrap">
     <a class="brand" href="#top"><img src="favicon.svg" width="36" height="36" alt="">Quoline</a>
@@ -67,9 +70,9 @@ document.documentElement.lang = ['ru','en'].includes(locale) ? locale : /^(ru|uk
   </nav>
   <div class="intro">
     <h1><span lang="ru">Своя панель задач</span><span lang="en">Your own taskbar</span></h1>
-    <p><span lang="ru">Quoline заменяет панель задач Windows. Плеер, погода и нагрузка на ПК теперь рядом с приложениями.</span><span lang="en">Quoline replaces the Windows taskbar. Keep music controls, weather and PC stats next to your apps.</span></p>
+    <p><span lang="ru">Перенеси закреплённые приложения из Windows, управляй музыкой и держи нужное окно поверх остальных.</span><span lang="en">Bring over your pinned Windows apps, control music and keep a window on top with a single click.</span></p>
     <a class="cta dl" href="/Quoline.msi" download><svg class="icon" aria-hidden="true"><use href="#i-win"/></svg><span lang="ru">Скачать бесплатно</span><span lang="en">Download free</span></a>
-    <div class="file">Windows 11 / 10 <b>·</b> v<span class="vnum">4.13.168</span><span class="ref" hidden><br><span lang="ru">Код автора</span><span lang="en">Creator code</span> <strong></strong></span></div>
+    <div class="file">Windows 11 / 10 <b>·</b> v<span class="vnum">4.13.169</span><span class="ref" hidden><br><span lang="ru">Код автора</span><span lang="en">Creator code</span> <strong></strong></span></div>
   </div>
   <div class="demo" id="film" data-style="glass">
     <div class="bar" aria-label="Quoline">
@@ -84,12 +87,12 @@ document.documentElement.lang = ['ru','en'].includes(locale) ? locale : /^(ru|uk
       </div>
       <div class="cluster pins" aria-hidden="true">
         <img src="favicon.svg" alt="" width="34" height="34">
-        <svg viewBox="0 0 40 40"><path fill="#ffb521" d="M1 9q0-4 4-4h10l4 4h16q4 0 4 4v18H1Z"/><rect x="3" y="12" width="34" height="19" fill="#ecf7ff"/><path fill="#ffd858" d="M1 13h38v18q0 4-4 4H5q-4 0-4-4z"/><path fill="#297cca" d="M13 29h14v3H13z"/></svg>
-<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1ed760"/><path fill="none" stroke="#101214" stroke-width="3.8" stroke-linecap="round" d="M8 14q13-4 24 2m-22 5q11-3.5 20 1.5m-18 4q9-2 16 1.5"/></svg>
-<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#5865f2"/><path fill="#fff" d="M11 12q3-2 6-2l1 2h4l1-2q3 0 6 2 4 6 4 14l-6 3-2-3 2-1q-7 3-14 0l2 1-2 3-6-3q0-8 4-14"/><g fill="#5865f2"><ellipse cx="15.5" cy="21" rx="2.4" ry="3"/><ellipse cx="24.5" cy="21" rx="2.4" ry="3"/></g></svg>
-<svg viewBox="0 0 40 40"><defs><linearGradient id="steam" x2="0" y2="1"><stop stop-color="#081427"/><stop offset="1" stop-color="#1580b5"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="url(#steam)"/><g stroke="white" fill="none"><path d="M1 22l13 6M16 26l10-12" stroke-width="4"/><path d="M17 28l10-8-7-7-7 13z" fill="#fff"/><circle cx="14" cy="28" r="5" stroke-width="2"/><circle cx="26" cy="14" r="7" stroke-width="2" fill="#11223e"/><circle cx="26" cy="14" r="4"/></g></svg>
-<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1ba7e5"/><path fill="#fff" d="M7 20 30 10q2-1 1 3l-4 17q0 2-3 0l-8-6 10-10-13 9-6-2z"/></svg>
-<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ef4438"/><path d="M36.45 10.5A19 19 0 0 1 20 39L20 20l-1-9.5" fill="#ffcc34"/><path d="M20 39A19 19 0 0 1 3.55 10.5L12 25l16-1z" fill="#1aaa65"/><circle cx="20" cy="20" r="9" stroke="#fff" stroke-width="2" fill="#2582ff"/></svg>
+        <img src="app-folder.png" alt="" width="34" height="34">
+        <img src="app-spotify.png" alt="" width="34" height="34">
+        <img src="app-discord.png" alt="" width="34" height="34">
+        <img src="app-steam.png" alt="" width="34" height="34">
+        <img src="app-telegram.png" alt="" width="34" height="34">
+        <img src="app-chrome.png" alt="" width="34" height="34">
       </div>
       <div class="cluster">
         <button class="weather" data-more="weather" aria-label="Погода / Weather"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span><strong>+18°</strong><small><span lang="ru">Рига</span><span lang="en">Riga</span></small></span></button>
@@ -102,22 +105,40 @@ document.documentElement.lang = ['ru','en'].includes(locale) ? locale : /^(ru|uk
   <div class="looks" id="edges">
     <button data-look="glass" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-dot"/></svg><span lang="ru">Стекло</span><span lang="en">Glass</span></button>
 <button data-look="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span lang="ru">Светлая</span><span lang="en">Light</span></button>
-<button data-look="islands" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-split"/></svg><span lang="ru">Острова</span><span lang="en">Islands</span></button>
-<button data-look="dock" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-dock"/></svg><span lang="ru">Док</span><span lang="en">Dock</span></button>
+<button data-look="islands" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-split"/></svg><span lang="ru">Группы</span><span lang="en">Groups</span></button>
+<button data-look="dock" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-dock"/></svg><span lang="ru">Док</span><span lang="en">Dock</span><small>Pro</small></button>
   </div>
 </header>
 <main>
 <section class="wrap features" id="features">
-  <h2><span lang="ru">Прямо на панели</span><span lang="en">Right on the bar</span></h2>
+  <h2><span lang="ru">Что умеет Quoline</span><span lang="en">What Quoline does</span></h2>
   <div class="tour">
     <div class="choices">
-    <div class="option" id="music"><button data-show="music" aria-pressed="true" aria-controls="show-music"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg><span lang="ru">Музыка</span><span lang="en">Music</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><p><span lang="ru">Переключай треки и меняй громкость плеера колёсиком мыши. Эквалайзер доступен в Pro.</span><span lang="en">Skip tracks and use the scroll wheel to change player volume. Pro adds a visual equalizer.</span></p></div>
+    <div class="option" id="pin"><button data-show="pin" aria-pressed="true" aria-controls="show-pin"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span lang="ru">Булавка для окон</span><span lang="en">Pin a window</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><p><span lang="ru">Нажми булавку рядом с кнопкой «Свернуть», и окно останется поверх остальных. Нажми ещё раз, чтобы открепить.</span><span lang="en">Click the pin next to Minimize to keep a window above the rest. Click it again to unpin.</span></p></div>
+<div class="option" id="music"><button data-show="music" aria-pressed="false" aria-controls="show-music"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg><span lang="ru">Музыка</span><span lang="en">Music</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><p><span lang="ru">Переключай треки и меняй громкость плеера колёсиком мыши. Эквалайзер доступен в Pro.</span><span lang="en">Skip tracks and use the scroll wheel to change player volume. Pro adds a visual equalizer.</span></p></div>
 <div class="option" id="system"><button data-show="system" aria-pressed="false" aria-controls="show-system"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg><span lang="ru">Нагрузка на ПК</span><span lang="en">System monitor</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><p><span lang="ru">Процессор, память, видеокарта и сеть. Открой виджет, чтобы увидеть, что нагружает компьютер.</span><span lang="en">Track CPU, memory, graphics and network usage. Open the widget to see which apps are busy.</span></p></div>
 <div class="option" id="find"><button data-show="find" aria-pressed="false" aria-controls="show-find"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span lang="ru">Быстрый поиск</span><span lang="en">Quick search</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><p><span lang="ru">Нажми Alt + пробел, чтобы открыть программу, найти недавний файл или посчитать что-нибудь.</span><span lang="en">Press Alt + Space to launch an app, find a recent file or do a quick calculation.</span></p></div>
-<div class="option" id="island"><button data-show="island" aria-pressed="false" aria-controls="show-island"><svg class="icon" aria-hidden="true"><use href="#i-island"/></svg><span lang="ru">Живой остров</span><span lang="en">Live Island</span><small>PRO</small><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><p><span lang="ru">Музыка, громкость и таймер вверху экрана. В Pro остров может показывать и короткие видео.</span><span lang="en">In Pro, keep music, volume and timers at the top of your screen. Expand the island to watch short videos.</span></p></div>
+<div class="option" id="island"><button data-show="island" aria-pressed="false" aria-controls="show-island"><svg class="icon" aria-hidden="true"><use href="#i-island"/></svg><span lang="ru">Живой остров</span><span lang="en">Live Island</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><p><span lang="ru">Вверху экрана видно смену трека, громкость и зарядку, а плеер и таймер помещаются в компактную плашку. Это бесплатно. В Pro можно собрать свой набор и смотреть короткие видео.</span><span lang="en">See track, volume and charging updates at the top of your screen, with a compact player and timer. All free. Pro lets you choose what’s inside and watch short videos.</span></p></div>
     </div>
-    <div class="scene" data-example="music">
-      <div id="show-music" class="widget">
+    <div class="scene" data-example="pin">
+      <div id="show-pin" class="widget fresh" data-front="calc">
+        <div class="win calc">
+          <button class="hit" data-window="calc" aria-label="Калькулятор / Calculator"></button>
+          <div class="title"><span lang="ru">Калькулятор</span><span lang="en">Calculator</span>
+            <button class="pin" aria-label="Поверх других окон / Keep on top" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></button>
+            <svg class="icon" aria-hidden="true"><use href="#i-min"/></svg><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></div>
+          <div class="display" aria-hidden="true"><small>64 + 128 + 56</small><strong>248</strong></div>
+          <div class="keys" aria-hidden="true"><i>7</i><i>8</i><i>9</i><i>÷</i><i>4</i><i>5</i><i>6</i><i>×</i><i>1</i><i>2</i><i>3</i><i>−</i><i>0</i><i>.</i><i>=</i><i>+</i></div>
+        </div>
+        <div class="win notes">
+          <button class="hit" data-window="notes" aria-label="Заметки / Notes"></button>
+          <div class="title"><span lang="ru">Заметки</span><span lang="en">Notes</span><svg class="icon" aria-hidden="true"><use href="#i-min"/></svg><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></div>
+          <div class="sheet" aria-hidden="true"><strong><span lang="ru">Поездка</span><span lang="en">Trip</span></strong>
+            <div><span lang="ru">Билеты</span><span lang="en">Tickets</span><b>64 €</b><span lang="ru">Отель</span><span lang="en">Hotel</span><b>128 €</b><span lang="ru">Еда</span><span lang="en">Food</span><b>56 €</b></div></div>
+        </div>
+        <p class="hint" role="status"><span lang="ru">Нажми булавку, чтобы закрепить калькулятор сверху</span><span lang="en">Click the pin to keep the calculator on top</span></p>
+      </div>
+      <div id="show-music" class="widget" hidden>
         <div class="now"><div class="cover"></div><div class="track"><strong>Daybreak</strong><small>Alpine Radio</small></div>
           <button data-skip="-1" aria-label="Назад / Previous"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
           <button class="toggle" aria-label="Пауза / Pause" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
@@ -135,7 +156,7 @@ document.documentElement.lang = ['ru','en'].includes(locale) ? locale : /^(ru|uk
         <label><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" aria-label="Поиск / Search" maxlength="60" autocomplete="off" spellcheck="false"><kbd>Alt</kbd><kbd>Space</kbd></label>
         <div class="results" aria-live="polite"></div>
       </div>
-      <div id="show-island" class="widget" hidden><div class="cover"></div><div class="track"><strong>Daybreak</strong><small>Alpine Radio</small></div><button class="toggle" aria-label="Пауза / Pause" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button></div>
+      <div id="show-island" class="widget" hidden><div class="cover"></div><div class="track"><strong>Daybreak</strong><small>Alpine Radio</small></div><button class="toggle" aria-label="Пауза / Pause" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button><button id="countdown" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-timer"/></svg><span>05:00</span></button></div>
       <small class="caption"><span lang="ru">Интерактивный пример · без звука</span><span lang="en">Interactive preview · no audio</span></small>
     </div>
   </div>
@@ -150,10 +171,12 @@ document.documentElement.lang = ['ru','en'].includes(locale) ? locale : /^(ru|uk
       <h3>Quoline</h3>
       <div class="amount"><span lang="ru">Бесплатно</span><span lang="en">Free</span></div>
       <ul>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Приложения, папки, поиск и трей</span><span lang="en">Apps, folders, search and system tray</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Перенос закреплённых приложений из Windows, папки, поиск и трей</span><span lang="en">Your pinned Windows apps, folders, search and system tray</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Булавка, чтобы держать окно поверх остальных</span><span lang="en">A pin to keep a window on top</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Живой остров с плеером, таймером и уведомлениями</span><span lang="en">Live Island with music controls, timer and notifications</span></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Плеер, погода, нагрузка и заряд устройств</span><span lang="en">Player, weather, system stats and battery levels</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">История буфера, заметки и скриншоты</span><span lang="en">Clipboard history, notes and screenshots</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Темы, свои иконки и несколько мониторов</span><span lang="en">Themes, custom icons and multiple monitors</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Полка файлов, история буфера, заметки и скриншоты</span><span lang="en">File shelf, clipboard history, notes and screenshots</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Жидкое стекло, разделённая панель «Группы», свои иконки и несколько мониторов</span><span lang="en">Liquid Glass, the split Groups bar, custom icons and multiple monitors</span></li>
       </ul>
       <a class="cta dl" href="/Quoline.msi" download><svg class="icon" aria-hidden="true"><use href="#i-win"/></svg><span lang="ru">Скачать бесплатно</span><span lang="en">Download free</span></a>
     </div>
@@ -162,8 +185,10 @@ document.documentElement.lang = ['ru','en'].includes(locale) ? locale : /^(ru|uk
       <div class="amount"><span lang="ru">2,99 €</span><span lang="en">€2.99</span><small><span lang="ru">в месяц</span><span lang="en">per month</span></small></div>
       <ul>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Всё из бесплатной версии</span><span lang="en">Everything in the free version</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Живой остров и эквалайзер</span><span lang="en">Live Island and audio visualizer</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Док, шрифты, узоры, картинки и GIF</span><span lang="en">Dock, fonts, patterns, images and GIFs</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Свои блоки на острове и режимы «Всегда открыт» и «Спрятан у верхнего края»</span><span lang="en">Any widgets in Live Island, plus always-open and screen-edge modes</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Короткие видео и эквалайзер</span><span lang="en">Short videos and an audio visualizer</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Док и другие дизайны, узоры, фоновые картинки, GIF и шрифты</span><span lang="en">Dock, additional designs, patterns, background images, GIFs and fonts</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Смена профиля по приложению или времени и синхронизация вида через общий файл</span><span lang="en">Switch profiles by app or schedule and sync your look through a shared file</span></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span lang="ru">Виджеты Steam, YouTube и курсов валют</span><span lang="en">Steam, YouTube and currency widgets</span></li>
       </ul>
       <div class="pay"><a href="https://api.quoline.app/pay/card" rel="nofollow" class="cta"><span lang="ru">Купить картой</span><span lang="en">Pay by card</span><svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a><a href="https://t.me/QuolineProBot" class="textLink"><span lang="ru">или 129 ⭐ в Telegram</span><span lang="en">or 129 ⭐ on Telegram</span><svg class="icon" aria-hidden="true"><use href="#i-diag"/></svg></a></div>
@@ -175,13 +200,13 @@ document.documentElement.lang = ['ru','en'].includes(locale) ? locale : /^(ru|uk
 <section class="wrap help" id="install">
  <div><h2><span lang="ru">Установка</span><span lang="en">Installation</span></h2>
  <p class="note"><span lang="ru">Для Windows 11 и 10</span><span lang="en">For Windows 11 and 10</span></p>
- <a class="dl textLink" download href="/Quoline.msi"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Quoline.msi <span class="vnum">4.13.168</span></a>
+ <a class="dl textLink" download href="/Quoline.msi"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Quoline.msi <span class="vnum">4.13.169</span></a>
  </div>
  <div>
   <ol>
    <li><span lang="ru">Скачай Quoline.msi и запусти установщик. Quoline откроется и скроет обычную панель Windows.</span><span lang="en">Download Quoline.msi and run the installer. Quoline opens and hides the standard Windows taskbar.</span></li>
    <li><span lang="ru">Нажми правой кнопкой на панели и выбери «Расставить виджеты». Перетащи нужные на удобные места.</span><span lang="en">Right-click the taskbar and choose the option to arrange widgets. Drag each one into place.</span></li>
-   <li><span lang="ru">Чтобы вернуть панель Windows, открой то же меню и выбери «Выйти и вернуть таскбар Windows».</span><span lang="en">To restore the Windows taskbar, open the same menu and choose the option to exit and restore it.</span></li>
+   <li><span lang="ru">Чтобы вернуть панель Windows, открой то же меню и выбери «Выйти из Quoline».</span><span lang="en">To restore the Windows taskbar, open the same menu and choose “Quit Quoline”.</span></li>
   </ol>
   <div id="faq"><h3><span lang="ru">Частые вопросы</span><span lang="en">Frequently asked questions</span></h3>
   <details><summary><span lang="ru">Что будет через три дня?</span><span lang="en">What happens after three days?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span lang="ru">Если не оформлять подписку, функции Pro отключатся. Панель, приложения и бесплатные виджеты продолжат работать. Автоматического списания за пробный период нет.</span><span lang="en">If you don’t subscribe, Pro features turn off. Your taskbar, apps and free widgets keep working. The trial does not start a paid subscription.</span></p></details>

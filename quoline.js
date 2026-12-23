@@ -7,7 +7,10 @@ const demo = $('.demo');
 const query = $('input[type=search]');
 const seek = $('input[type=range]');
 const tracks = ['Daybreak','At Dusk','North'];
+const desk = $('#show-pin');
+const pin = $('.pin');
 let song = 0, playing = true, tipTimer;
+let pinned = false, front = 'calc', touched = false;
 
 function clock(){
   const time = new Date();
@@ -40,14 +43,51 @@ function search(){
     const row=document.createElement('div');row.textContent=name;return row;
   }));
 }
+const countdown=$('#countdown');
+let remaining=300, until=0;
+function timer(){
+  if(until){
+    remaining=Math.max(0,Math.ceil((until-Date.now())/1000));
+    if(!remaining)until=0;
+  }
+  press(countdown,!!until);
+  countdown.title=until?tr('Пауза таймера','Pause timer'):tr('Запустить таймер','Start timer');
+  const stamp=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+  countdown.querySelector('span').textContent=stamp;
+  countdown.setAttribute('aria-label',countdown.title+' '+stamp);
+}
+countdown.onclick=()=>{
+  timer();
+  until=until?0:Date.now()+(remaining||300)*1000;
+  timer();
+};
+function desktop(){
+  desk.dataset.front=front;
+  desk.classList.toggle('pinned',pinned);
+  desk.classList.toggle('fresh',!touched);
+  press(pin,pinned);
+  pin.title=tr('Поверх других окон','Keep on top');
+  pin.setAttribute('aria-label',pin.title);
+  $('[data-window=calc]').setAttribute('aria-label',tr('Перейти в калькулятор','Switch to Calculator'));
+  $('[data-window=notes]').setAttribute('aria-label',tr('Перейти в заметки','Switch to Notes'));
+  let hint;
+  if(pinned)hint=front==='calc'
+    ? tr('Закреплён. Теперь нажми на заметки','Pinned. Now click Notes')
+    : tr('Заметки активны, но калькулятор остался сверху','Notes is active, but the calculator stays on top');
+  else if(front==='notes')hint=tr('Заметки перекрыли калькулятор. Закрепи его булавкой','Notes covers the calculator. Pin it to keep it on top');
+  else hint=touched
+    ? tr('Не закреплён. Нажми на заметки, и они перекроют калькулятор','Not pinned. Click Notes and it will cover the calculator')
+    : tr('Нажми булавку, чтобы закрепить калькулятор сверху','Click the pin to keep the calculator on top');
+  $('.hint').textContent=hint;
+}
 function setLang(lang){
   document.documentElement.lang=lang;
   all('[data-lang]').forEach(b=>press(b,b.dataset.lang===lang));
   document.title=tr('Quoline — своя панель задач для Windows 11 и 10','Quoline — A custom taskbar for Windows 11 and 10');
-  $('meta[name=description]').content=tr('Бесплатная замена панели задач Windows. Приложения, музыка, погода и нагрузка на ПК рядом с часами.','Replace the Windows taskbar with Quoline. Pin apps, control music and see PC stats. Free for Windows 11 and 10, with optional Pro.');
+  $('meta[name=description]').content=tr('Бесплатная замена панели задач Windows. Живой остров, закрепление окон поверх других и управление музыкой.','Replace the Windows taskbar with Quoline. Pin windows on top, control music and use Live Island. Free for Windows 11 and 10, with optional Pro.');
   query.placeholder=tr('Найти приложение','Find an app');
   $('.tip').hidden=true;
-  search();clock();music();
+  search();clock();music();desktop();timer();
 }
 function menu(open){
   $('#menu').setAttribute('aria-expanded',String(open));
@@ -102,6 +142,8 @@ all('[data-skip]').forEach(b=>b.onclick=()=>{
   seek.value=0;music();
 });
 all('.toggle').forEach(b=>b.onclick=()=>{playing=!playing;music()});
+pin.onclick=()=>{pinned=!pinned;front='calc';touched=true;desktop()};
+all('[data-window]').forEach(b=>b.onclick=()=>{front=b.dataset.window;touched=true;desktop()});
 seek.oninput=music;
 query.oninput=search;
 for(let n=0;n<64;n++){
@@ -121,7 +163,7 @@ all('[data-show]').forEach(b=>b.onclick=()=>{
 });
 function deepLink(){
   const id=location.hash.slice(1);
-  if(['music','system','find','island'].includes(id))show(id);
+  if(['pin','music','system','find','island'].includes(id))show(id);
   if(id==='safe')$('#safe').open=true;
 }
 window.addEventListener('hashchange',deepLink);
@@ -131,6 +173,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
 }).observe($('.scene'));
 setInterval(()=>{
   if(document.hidden)return;
+  if(until)timer();
   clock();
   if(playing){
     if(seek.valueAsNumber===234){song=(song+1)%tracks.length;seek.value=0}
